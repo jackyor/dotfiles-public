@@ -1,0 +1,13 @@
+# Yazi plugins from yazi-rs/plugins. Place alongside yazi.toml.
+[[plugin.deps]]
+use = "yazi-rs/plugins:duckdb"
+rev = "88990a6"
+hash = "99aa06d3014798d86001c324468d497f"
+
+[[plugin.deps]]
+use = "yazi-rs/plugins:piper"
+rev = "38efe09"
+hash = "12126fca34f9f1802bb57b88292f57af"
+
+[flavor]
+deps = []

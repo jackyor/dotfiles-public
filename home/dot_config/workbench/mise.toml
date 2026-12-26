@@ -1,12 +1,61 @@
+# Pick the entries you need. These follow my Linux setup, including some moving releases.
 [tools]
 node = "24"
+pnpm = "latest"
+bun = "latest"
 python = "3.14"
 uv = "latest"
 rust = "stable"
+cargo-binstall = "latest"
 
+# Shell, navigation and previews.
+"github:nushell/nushell" = "0.116.1"
+"github:atuinsh/atuin" = "latest"
+"github:carapace-sh/carapace-bin" = "latest"
 "github:BurntSushi/ripgrep" = "latest"
+"github:sharkdp/fd" = "latest"
 "github:sharkdp/bat" = "latest"
 "github:junegunn/fzf" = "latest"
+"github:eza-community/eza" = "latest"
 "github:ajeetdsouza/zoxide" = "latest"
-"github:neovim/neovim" = "latest"
 "github:sxyazi/yazi" = "latest"
+"github:dmtrKovalenko/fff" = "latest"
+glow = "3.1.0"
+
+# Git, changes and configuration.
+"github:cli/cli" = "latest"
+"github:jj-vcs/jj" = "latest"
+"github:twpayne/chezmoi" = "latest"
+"github:direnv/direnv" = { version = "latest", bin = "direnv" }
+"github:entireio/cli" = "latest"
+"github:modem-dev/hunk" = "latest"
+
+# Editors.
+"github:neovim/neovim" = "latest"
+"github:zed-industries/zed" = "latest"
+tree-sitter = "0.27.2"
+
+# Data and disk usage.
+"github:duckdb/duckdb" = "latest"
+"github:bootandy/dust" = "latest"
+gdu = "latest"
+duf = "latest"
+
+# Cloud and development.
+cloudflared = "latest"
+"npm:cf" = "latest"
+"npm:void" = "latest"
+"npm:@playwright/cli" = "latest"
+"npm:@tanstack/intent" = "latest"
+"npm:birdclaw" = "latest"
+"cargo:firecrawl-local" = "latest"
+
+# Optional. This follows Dagger releases including betas and release candidates.
+[tools."http:dagger"]
+version = "latest"
+prerelease = true
+version_order = "semver"
+version_list_url = "https://api.github.com/repos/dagger/dagger/git/matching-refs/tags/v"
+version_regex = '"ref"\s*:\s*"refs/tags/v([1-9]\d*\.\d+\.\d+(?:-(?:beta|rc)\.\d+)?)"'
+url = 'https://dl.dagger.io/dagger/releases/{{ version }}/dagger_v{{ version }}_{{ os(macos="darwin") }}_{{ arch(x64="amd64") }}.tar.gz'
+checksum_url = "https://dl.dagger.io/dagger/releases/{{ version }}/checksums.txt"

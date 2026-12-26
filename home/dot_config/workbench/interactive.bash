@@ -1,0 +1,8 @@
+# Add to ~/.bashrc after any shared ~/.profile settings.
+[[ $- == *i* ]] || return 0
+
+if command -v mise >/dev/null 2>&1; then
+  eval "$(mise activate bash)"
+elif [[ -x "$HOME/.local/bin/mise" ]]; then
+  eval "$("$HOME/.local/bin/mise" activate bash)"
+fi

@@ -1,0 +1,15 @@
+# Selected preferences for ~/.codex/config.toml. Merge into existing tables.
+personality = "pragmatic"
+model_reasoning_effort = "medium"
+
+[tui]
+vim_mode_default = true
+
+[memories]
+generate_memories = false
+use_memories = false
+
+[features]
+unified_exec = true
+shell_snapshot = true
+memories = false

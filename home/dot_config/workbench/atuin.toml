@@ -1,0 +1,4 @@
+# In Atuin's search view, Enter runs the selection immediately.
+style = "compact"
+inline_height = 40
+enter_accept = true

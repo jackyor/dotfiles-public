@@ -1,17 +1,24 @@
 # Dotfiles and Codex skills
 
-I use a Mac for everyday work and a Linux PC for long-running jobs. I keep a few habits the same on both machines, from moving between panes to reviewing a change with Codex. Here are six settings files, [three skills and my working agreement](#codex) to try one at a time.
+I use Rex on a Mac and connect to a Linux PC for long-running jobs. I usually start in Zed. In the terminal, I type `y` to browse in Yazi, then quit to land in the directory I picked.
 
-I use Homebrew on macOS and mise for developer tools on Linux. If you use a coding assistant, [copy the setup prompt](PROMPT.md) to plan a version for your machine.
+These are settings I’ve saved, including some older editor and window manager setups. Start with a single file or [copy the setup prompt](PROMPT.md) to adapt a few of them. My [Codex instructions and three skills](#codex) are separate from the dotfiles.
 
-| File | What to try |
-| --- | --- |
-| [Zsh](home/dot_config/workbench/interactive.zsh) | Run `y`, browse in Yazi and quit with `q`. Your shell follows the final directory. |
-| [Yazi](home/dot_config/workbench/yazi.toml) | Show dotfiles and preview Markdown at the width of the preview pane. |
-| [Zed](home/dot_config/workbench/zed-keymap.json) | In Vim normal mode, move between panes with Ctrl+h/j/k/l. Shift+h/l switches tabs. |
-| [tmux](home/dot_config/workbench/tmux.conf) | Use the prefix followed by h/j/k/l to move. In copy mode, select with v and copy with y. |
-| [Git](home/dot_config/workbench/git.inc) | Check status with `git st` and read a compact branch graph with `git lg -10`. |
-| [mise](home/dot_config/workbench/mise.toml) | Pick from Node 24, Python 3.14, uv, stable Rust, and a few terminal tools. |
+## Pick a file
+
+| Area | Settings | What to try |
+| --- | --- | --- |
+| Zed | [Settings](home/dot_config/workbench/zed-settings.json) · [Keys](home/dot_config/workbench/zed-keymap.json) | With Vim mode on, type `jj` to leave insert mode. Use Space then v or h for splits and Ctrl+h/j/k/l to move. |
+| Shell | [Zsh](home/dot_config/workbench/interactive.zsh) · [Environment](home/dot_config/workbench/env.zsh) · [Login](home/dot_config/workbench/login.zsh) | Set up completions, history search, directory jumps and short commands for Jujutsu. |
+| Other shells | [Bash](home/dot_config/workbench/interactive.bash) · [Profile](home/dot_config/workbench/profile.sh) · [Nushell](home/dot_config/workbench/nushell/config.nu) · [Nu environment](home/dot_config/workbench/nushell/env.nu) | Activate mise in Bash or try the Yazi shortcut in Nu. |
+| History | [Atuin](home/dot_config/workbench/atuin.toml) | Keep the search view compact. Enter runs the selected command. |
+| Files | [Yazi](home/dot_config/workbench/yazi.toml) · [Plugins](home/dot_config/workbench/package.toml) | Preview a CSV with DuckDB and Markdown with Glow. |
+| Git | [Aliases and defaults](home/dot_config/workbench/git.inc) | Run `git st` or see a compact graph with `git lg -10`. |
+| Codex | [Preferences](home/dot_config/workbench/codex.toml) | Try Vim mode in the terminal UI. Merge only keys supported by your version. |
+| Linux | [mise](home/dot_config/workbench/mise.toml) · [APT list](home/dot_config/workbench/linux-packages.txt) | Pick runtimes, command-line tools and libraries available for your distribution. |
+| macOS | [Brewfile](home/dot_config/workbench/Brewfile) · [VS Code extensions](home/dot_config/workbench/Brewfile.vscode) | Read these as saved lists. Pick packages and extensions individually. |
+| VS Code | [Settings](home/dot_config/workbench/vscode-settings.json) · [Keys](home/dot_config/workbench/vscode-keybindings.json) | Use relative line numbers and Vim navigation. Shift+Alt+a/b switches terminals. |
+| Other setups | [Neovim](home/dot_config/workbench/nvim-clipboard.lua) · [AeroSpace](home/dot_config/workbench/aerospace.toml) · [Ghostty](home/dot_config/workbench/ghostty.conf) | Try clipboard forwarding, move a window with Option+Shift+1–9, or choose a Nerd Font. |
 
 ## Try it in a temporary directory
 
@@ -41,23 +48,24 @@ workbench_chezmoi verify &&
 cfg="$demo/.config/workbench"
 ```
 
-All six files land under `$cfg`. Nothing hooks into shell startup or installs packages. From this clone, try the Git aliases for one command at a time.
+All the examples land under `$cfg`. Nothing hooks into shell startup or installs packages. From this clone, try the Git aliases for one command at a time.
 
 ```sh
 git -c include.path="$cfg/git.inc" st
 git -c include.path="$cfg/git.inc" lg -10
 ```
 
-To test the shell, run `cfg="$cfg" zsh -f`, then `source "$cfg/interactive.zsh"` in the new shell. Type `exit` to leave. For tmux, use a fresh server with `tmux -L workbench-demo -f "$cfg/tmux.conf" new-session`. Its default prefix is Ctrl+b.
+To test the shell, run `cfg="$cfg" zsh -f`, then `source "$cfg/interactive.zsh"` in the new shell. Type `exit` to leave.
 
 ## Keep selected settings
 
 Merge only the entries you want into your own configuration. If you use chezmoi, edit the managed files with `chezmoi edit` and check `chezmoi diff` before applying each target.
 
-- **Shell** — The snippet turns on vi editing, chooses Neovim when available and initializes mise and zoxide when installed. Skip lines your shell already runs. On Apple silicon, put the Homebrew completion path before `compinit`. Linux skips that block when the directory is absent.
-- **Tools** — Copy selected entries into the `[tools]` table in `~/.config/mise/config.toml`. Check them with `mise ls --current` and install only what you need, for example `mise install node@24`. Use exact versions for repeatable builds. The sample tracks moving releases.
-- **File previews** — For Markdown, install [Glow](https://github.com/charmbracelet/glow) and [Piper](https://github.com/yazi-rs/plugins/tree/main/piper.yazi). To keep the plugin in the demo, run `YAZI_CONFIG_HOME="$cfg" ya pkg add yazi-rs/plugins:piper`, then `YAZI_CONFIG_HOME="$cfg" yazi`. Skip the previewer block if you only want hidden files.
-- **Keys and aliases** — Merge the Zed objects into your keymap array with Vim mode enabled. Check for existing bindings before adding lines to `~/.tmux.conf` or aliases to `~/.gitconfig`.
+- **Shell** — Merge `env.zsh`, `login.zsh` and `interactive.zsh` into the corresponding Zsh startup files. On Apple silicon, put the Homebrew completion path before `compinit`. Keep only one activation for each shell integration. The Nu examples use external tools for some built-ins, including `ls` and `du`.
+- **Packages** — I use Homebrew on macOS and mise on Linux. Copy selected entries into your own file and preserve any project pins. Several tools follow new releases. The optional Dagger entry includes prereleases. The Linux list includes packages from third-party repositories and services you may want to skip.
+- **Yazi** — Use `YAZI_CONFIG_HOME="$cfg" ya pkg list` to check both plugin pins. After reviewing them, use `YAZI_CONFIG_HOME="$cfg" ya pkg install` and `YAZI_CONFIG_HOME="$cfg" yazi` for an isolated configuration. Install DuckDB and Glow separately for the previews.
+- **Editors** — Merge keymap entries into the existing arrays. Zed uses JetBrains Mono, optional themes, Prettier for JavaScript and ty with Ruff for Python. In a trusted terminal with OSC 52 support, source the Neovim snippet before the first clipboard operation.
+- **Git** — Check your existing aliases and pull strategy before merging the file. It sets the editor to Neovim and restricts pulls to fast-forwards.
 
 ## Codex
 

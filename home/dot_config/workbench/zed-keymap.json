@@ -2,17 +2,58 @@
   {
     "context": "VimControl && !menu",
     "bindings": {
+      "shift-l": "pane::ActivateNextItem",
       "shift-h": "pane::ActivatePreviousItem",
-      "shift-l": "pane::ActivateNextItem"
+      "space l": "workspace::ActivatePaneRight"
     }
   },
   {
     "context": "vim_mode == normal && !menu",
     "bindings": {
+      "ctrl-d": ["workspace::SendKeystrokes", "ctrl-d z z"],
+      "ctrl-u": ["workspace::SendKeystrokes", "ctrl-u z z"],
+      "ctrl-b": ["workspace::SendKeystrokes", "ctrl-b z z"],
+      "ctrl-f": ["workspace::SendKeystrokes", "ctrl-f z z"],
+      "g d": "editor::GoToDefinition",
+      "g h": "editor::Hover",
+      "g i": "editor::GoToImplementation",
+      "g q": "editor::ToggleCodeActions",
+      "g r": "editor::FindAllReferences",
+      "g t": "editor::GoToTypeDefinition",
+      "space p": "editor::Format",
+      "space v": "pane::SplitRight",
+      "space h": "pane::SplitDown",
       "ctrl-h": "workspace::ActivatePaneLeft",
       "ctrl-j": "workspace::ActivatePaneDown",
       "ctrl-k": "workspace::ActivatePaneUp",
-      "ctrl-l": "workspace::ActivatePaneRight"
+      "ctrl-l": "workspace::ActivatePaneRight",
+      "space b": "editor::ToggleBreakpoint"
+    }
+  },
+  {
+    "context": "vim_mode == insert",
+    "bindings": {
+      "j j": "vim::NormalBefore"
+    }
+  },
+  {
+    "context": "ProjectPanel && not_editing",
+    "bindings": {
+      "y": "project_panel::Copy",
+      "c": "project_panel::Cut",
+      "p": "project_panel::Paste",
+      "n": "project_panel::NewFile",
+      "r": "project_panel::Rename"
+    }
+  },
+  {
+    "bindings": {
+      "ctrl-shift-f5": "debugger::RerunSession"
+    }
+  },
+  {
+    "unbind": {
+      "cmd-shift-f5": "debugger::RerunSession"
     }
   }
 ]

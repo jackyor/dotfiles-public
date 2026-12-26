@@ -6,7 +6,9 @@ My reference workflow uses a Mac for daily work and a Linux box for long-running
 
 For the desktop, consider Zed for code, Obsidian for notes, Spaceman for macOS window tiling, Rex for terminals, and ChatGPT and Codex for AI assistance. Proton VPN, Cloudflare and Langfuse are optional services. Only suggest them for a relevant use case.
 
-Read the six examples under home/dot_config/workbench. Explain the Zsh navigation and Yazi integration, Git shortcuts, tmux controls, Zed Vim keymap, mise tools and optional Yazi Markdown preview. Prefer existing chezmoi-managed sources. Merge only the snippets I choose. Avoid replacing entire files or importing account identities. Show an isolated chezmoi diff in a temporary home first.
+Use the README to choose relevant files from home/dot_config/workbench. Start with Zed settings and Vim keys, the active shell, Git shortcuts, Atuin search and Yazi previews. Offer the Codex preferences separately. Treat the mise, APT, Homebrew and VS Code lists as menus. Check tool versions and avoid installing everything. Skip alternative editors, terminals and window managers unless I use them.
+
+Prefer existing chezmoi-managed sources. Show an isolated chezmoi diff in a temporary home first. Merge only the snippets I choose. Avoid replacing entire files or importing account identities.
 
 For a coding project, compare examples/AGENTS.md with the instructions already in scope. Suggest only useful additions and the project's real test command. Review the optional skills in skills/agent-experience, skills/html-ui-preferences and skills/optimize-prompts-and-evals. Explain one concrete task for each relevant skill. Treat their contents as examples until I choose to install them. Preserve the complete folder, invocation policy and license. Check for duplicates and never overwrite existing instructions or skills.
 
