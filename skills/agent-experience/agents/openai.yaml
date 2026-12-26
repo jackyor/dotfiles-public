@@ -1,0 +1,6 @@
+interface:
+  display_name: "Agent Experience"
+  short_description: "Improve how agents find and use site content"
+
+policy:
+  allow_implicit_invocation: false

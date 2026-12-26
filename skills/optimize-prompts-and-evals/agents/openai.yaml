@@ -1,0 +1,4 @@
+interface:
+  display_name: "Optimize prompts and evals"
+  short_description: "Tune model prompts with small, measured changes"
+  default_prompt: "Use $optimize-prompts-and-evals to improve this fixed evaluation with minimal general prompt edits and a bounded run budget."

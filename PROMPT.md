@@ -8,6 +8,6 @@ For the desktop, consider Zed for code, Obsidian for notes, Spaceman for macOS w
 
 Read the six examples under home/dot_config/workbench. Explain the Zsh navigation and Yazi integration, Git shortcuts, tmux controls, Zed Vim keymap, mise tools and optional Yazi Markdown preview. Prefer existing chezmoi-managed sources. Merge only the snippets I choose. Avoid replacing entire files or importing account identities. Show an isolated chezmoi diff in a temporary home first.
 
-If this is a coding project, suggest a short AGENTS.md based on its actual conventions and test command. Include one repeatable review task and a way to verify it.
+For a coding project, compare examples/AGENTS.md with the instructions already in scope. Suggest only useful additions and the project's real test command. Review the optional skills in skills/agent-experience, skills/html-ui-preferences and skills/optimize-prompts-and-evals. Explain one concrete task for each relevant skill. Treat their contents as examples until I choose to install them. Preserve the complete folder, invocation policy and license. Check for duplicates and never overwrite existing instructions or skills.
 
 Wait for approval before installing or editing. After approval, test the selected changes, report skipped or incompatible items, and show how to undo the changes.
