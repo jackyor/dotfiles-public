@@ -1,0 +1,13 @@
+Adapt the public setup at https://github.com/jackyor/dotfiles-public to my machine. Treat the repo as reference material. Show the plan and the proposed diff before changing anything.
+
+Check my OS, installed tools and existing config managers. Skip secrets, account details, private project files and shell history. Keep existing settings, package managers and project version pins. Use Homebrew on macOS and mise for developer tools on Linux where appropriate. Do not install the same tool twice.
+
+My reference workflow uses a Mac for daily work and a Linux box for long-running jobs and GPU work. For a single machine, skip the remote steps. If I need remote access, explain how Rex and Tailscale fit together. Leave sign-in, network configuration, VPN, cloud access and credentials to me.
+
+For the desktop, consider Zed for code, Obsidian for notes, Spaceman for macOS window tiling, Rex for terminals, and ChatGPT and Codex for AI assistance. Proton VPN, Cloudflare and Langfuse are optional services. Only suggest them for a relevant use case.
+
+Read the six examples under home/dot_config/workbench. Explain the Zsh navigation and Yazi integration, Git shortcuts, tmux controls, Zed Vim keymap, mise tools and optional Yazi Markdown preview. Prefer existing chezmoi-managed sources. Merge only the snippets I choose. Avoid replacing entire files or importing account identities. Show an isolated chezmoi diff in a temporary home first.
+
+If this is a coding project, suggest a short AGENTS.md based on its actual conventions and test command. Include one repeatable review task and a way to verify it.
+
+Wait for approval before installing or editing. After approval, test the selected changes, report skipped or incompatible items, and show how to undo the changes.

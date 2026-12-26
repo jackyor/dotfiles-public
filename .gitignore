@@ -1,0 +1,15 @@
+# Publish only reviewed examples. Add a single path here when adding a new one.
+*
+!/.gitignore
+!/.chezmoiroot
+!/README.md
+!/PROMPT.md
+!/home/
+!/home/dot_config/
+!/home/dot_config/workbench/
+!/home/dot_config/workbench/git.inc
+!/home/dot_config/workbench/interactive.zsh
+!/home/dot_config/workbench/mise.toml
+!/home/dot_config/workbench/tmux.conf
+!/home/dot_config/workbench/yazi.toml
+!/home/dot_config/workbench/zed-keymap.json

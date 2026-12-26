@@ -1,0 +1,12 @@
+[tools]
+node = "24"
+python = "3.14"
+uv = "latest"
+rust = "stable"
+
+"github:BurntSushi/ripgrep" = "latest"
+"github:sharkdp/bat" = "latest"
+"github:junegunn/fzf" = "latest"
+"github:ajeetdsouza/zoxide" = "latest"
+"github:neovim/neovim" = "latest"
+"github:sxyazi/yazi" = "latest"
