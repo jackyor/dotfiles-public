@@ -55,6 +55,7 @@ brew "yazi"
 brew "yq"
 brew "zellij"
 brew "zoxide"
+cask "anomaly-spaceman" unless ["/Applications", File.join(Dir.home, "Applications")].any? { |root| File.directory?(File.join(root, "Spaceman.app")) }
 cask "betterdisplay"
 cask "codex"
 cask "steipete/tap/codexbar"

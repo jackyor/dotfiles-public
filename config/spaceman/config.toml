@@ -1,0 +1,51 @@
+version = 1
+
+[settings]
+mouse_follows_focus = "display"
+trackpad_swipe = false
+layout = "columns"
+
+[settings.gaps]
+inner = 0
+outer = 0
+
+[labs]
+swipe_switch = true
+
+[shortcuts]
+defaults = false
+
+[shortcuts.bindings]
+"alt+1" = "switch 1"
+"alt+2" = "switch 2"
+"alt+3" = "switch 3"
+"alt+4" = "switch 4"
+"alt+5" = "switch 5"
+"alt+6" = "switch 6"
+"alt+7" = "switch 7"
+"alt+8" = "switch 8"
+"alt+9" = "switch 9"
+"alt+shift+1" = "move 1 --follow"
+"alt+shift+2" = "move 2 --follow"
+"alt+shift+3" = "move 3 --follow"
+"alt+shift+4" = "move 4 --follow"
+"alt+shift+5" = "move 5 --follow"
+"alt+shift+6" = "move 6 --follow"
+"alt+shift+7" = "move 7 --follow"
+"alt+shift+8" = "move 8 --follow"
+"alt+shift+9" = "move 9 --follow"
+"alt+tab" = "back-and-forth"
+"alt+shift+tab" = "move-workspace next"
+"alt+h" = "focus left"
+"alt+j" = "focus down"
+"alt+k" = "focus up"
+"alt+l" = "focus right"
+"alt+shift+h" = "move-direction left"
+"alt+shift+j" = "move-direction down"
+"alt+shift+k" = "move-direction up"
+"alt+shift+l" = "move-direction right"
+"alt+-" = "resize shrink"
+"alt+=" = "resize grow"
+"alt+v" = "layout"
+"alt+ctrl+f" = "float"
+"alt+ctrl+shift+f" = "fullscreen"
