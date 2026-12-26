@@ -24,7 +24,6 @@ proton-vpn-cli
 bleachbit
 podman
 sqlite3
-ghostty
 zsh
 xrdp
 gnupg2

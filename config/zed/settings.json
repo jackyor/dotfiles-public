@@ -96,5 +96,32 @@
     "*.toml",
     "*ipynb",
     "*.md"
-  ]
+  ],
+  "buffer_font_fallbacks": [
+    "Apple Color Emoji"
+  ],
+  "agent_servers": {
+    "codex-acp": {
+      "type": "registry"
+    }
+  },
+  "lsp": {
+    "pyright": {
+      "settings": {
+        "python": {
+          "pythonPath": ".venv/bin/python3"
+        },
+        "python.analysis": {
+          "diagnosticMode": "workspace"
+        }
+      }
+    },
+    "elixir-ls": {
+      "binary": {
+        "env": {
+          "SHELL": "/bin/zsh"
+        }
+      }
+    }
+  }
 }

@@ -9,7 +9,6 @@ rust = "stable"
 cargo-binstall = "latest"
 
 # Shell, navigation and previews.
-"github:nushell/nushell" = "0.116.1"
 "github:atuinsh/atuin" = "latest"
 "github:carapace-sh/carapace-bin" = "latest"
 "github:BurntSushi/ripgrep" = "latest"

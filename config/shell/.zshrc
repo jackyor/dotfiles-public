@@ -1,7 +1,6 @@
 [[ -o interactive ]] || return 0
 
 export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
-export NU_CONFIG_DIR="$XDG_CONFIG_HOME/nushell"
 
 typeset -gU path PATH
 for bin_dir in /opt/homebrew/sbin /opt/homebrew/bin "$HOME/.local/bin" "$HOME/.local/share/mise/shims"; do
